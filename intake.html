@@ -2,525 +2,237 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get My Free Quote | EverTrust Protection</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Get a free insurance quote in three short steps. For Virginia and South Carolina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #0D2B4E;
-    --blue: #185FA5;
-    --blue-light: #E8F1FB;
-    --teal: #1D9E75;
-    --teal-light: #E1F5EE;
-    --gold: #B8860B;
-    --gold-light: #FDF8EC;
-    --red: #C0392B;
-    --red-light: #FDEEEC;
-    --gray-50: #F9F8F6;
-    --gray-100: #F0EEE9;
-    --gray-200: #DDD9D0;
-    --gray-400: #9E9A90;
-    --gray-600: #5C5850;
-    --gray-800: #2C2A26;
-    --white: #FFFFFF;
-    --radius: 10px;
-    --radius-lg: 16px;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--gray-50); color: var(--gray-800); min-height: 100vh; }
-  nav { background: var(--navy); padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
-  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--white); text-decoration: none; }
-  .nav-brand span { color: #7EC8A4; }
-  .nav-back { font-size: 13px; color: #8BB8D4; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color .2s; }
-  .nav-back:hover { color: var(--white); }
-  .hero { background: var(--navy); padding: 40px 32px 48px; text-align: center; }
-  .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7EC8A4; margin-bottom: 12px; }
-  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(26px, 4vw, 38px); color: var(--white); line-height: 1.2; margin-bottom: 10px; }
-  .hero h1 em { font-style: italic; color: #7EC8A4; }
-  .hero p { font-size: 15px; color: #8BB8D4; max-width: 480px; margin: 0 auto; line-height: 1.6; }
-  .progress-wrap { background: var(--navy); padding: 0 32px 32px; }
-  .progress-bar { max-width: 680px; margin: 0 auto; display: flex; align-items: center; gap: 0; }
-  .prog-step { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
-  .prog-step:not(:last-child)::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: rgba(255,255,255,0.15); z-index: 0; }
-  .prog-step.done:not(:last-child)::after { background: var(--teal); }
-  .prog-dot { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); position: relative; z-index: 1; transition: all .3s; }
-  .prog-step.done .prog-dot { background: var(--teal); border-color: var(--teal); color: var(--white); }
-  .prog-step.active .prog-dot { background: var(--blue); border-color: #5BA3E0; color: var(--white); }
-  .prog-label { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 5px; text-align: center; font-weight: 500; letter-spacing: .03em; }
-  .prog-step.active .prog-label, .prog-step.done .prog-label { color: rgba(255,255,255,0.7); }
-  .form-wrap { max-width: 680px; margin: 0 auto; padding: 0 16px 60px; transform: translateY(-24px); }
-  .section-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); margin-bottom: 16px; overflow: hidden; display: none; }
-  .section-card.active { display: block; }
-  .section-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 12px; }
-  .section-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .icon-blue { background: var(--blue-light); }
-  .icon-teal { background: var(--teal-light); }
-  .icon-gold { background: var(--gold-light); }
-  .icon-navy { background: #E8EDF3; }
-  .section-header-text h2 { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--navy); line-height: 1.2; }
-  .section-header-text p { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
-  .section-body { padding: 20px 24px 24px; }
-  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-  .field-grid.cols-1 { grid-template-columns: 1fr; }
-  @media(max-width: 540px) { .field-grid, .field-grid.cols-3 { grid-template-columns: 1fr; } }
-  .field { display: flex; flex-direction: column; gap: 5px; }
-  .field.full { grid-column: 1 / -1; }
-  label { font-size: 12px; font-weight: 600; color: var(--gray-600); letter-spacing: .02em; }
-  .req { color: var(--blue); margin-left: 2px; }
-  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], select, textarea { width: 100%; height: 42px; padding: 0 12px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--gray-800); background: var(--white); outline: none; transition: border-color .2s, box-shadow .2s; appearance: none; }
-  textarea { height: 80px; padding: 10px 12px; resize: vertical; }
-  input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(24, 95, 165, 0.1); }
-  input::placeholder, textarea::placeholder { color: var(--gray-400); }
-  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239E9A90' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; cursor: pointer; }
-  .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-  .pill-group input[type=radio], .pill-group input[type=checkbox] { display: none; }
-  .pill-group label { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border: 1.5px solid var(--gray-200); border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--gray-600); cursor: pointer; transition: all .15s; letter-spacing: 0; }
-  .pill-group input:checked + label { border-color: var(--blue); background: var(--blue-light); color: var(--navy); }
-  .pill-group.teal input:checked + label { border-color: var(--teal); background: var(--teal-light); color: #085041; }
-  .pill-group.gold input:checked + label { border-color: var(--gold); background: var(--gold-light); color: #6B4F00; }
-  .yn-group { display: flex; gap: 8px; }
-  .yn-group input { display: none; }
-  .yn-group label { flex: 1; text-align: center; padding: 9px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-size: 13px; font-weight: 500; color: var(--gray-600); cursor: pointer; transition: all .15s; letter-spacing: 0; }
-  .yn-group input:checked + label { border-color: var(--blue); background: var(--blue-light); color: var(--navy); font-weight: 600; }
-  .yn-yes input:checked + label { border-color: var(--teal); background: var(--teal-light); color: #085041; }
-  .yn-no input:checked + label { border-color: #E07070; background: var(--red-light); color: #7A1A1A; }
-  .conditional { display: none; margin-top: 10px; }
-  .conditional.show { display: block; }
-  .divider { height: 1px; background: var(--gray-100); margin: 18px 0; }
-  .subsection-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
-  .info-box { background: var(--blue-light); border: 1px solid #B5D4F4; border-radius: var(--radius); padding: 12px 14px; font-size: 12px; color: #0C447C; line-height: 1.6; margin-bottom: 16px; display: flex; gap: 8px; align-items: flex-start; }
-  .info-box svg { flex-shrink: 0; margin-top: 1px; }
-  .privacy-box { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 12px 14px; font-size: 11px; color: var(--gray-400); line-height: 1.6; margin-top: 14px; display: flex; gap: 8px; align-items: flex-start; }
-  .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 10px; }
-  .btn { height: 46px; padding: 0 28px; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; border: none; display: inline-flex; align-items: center; gap: 8px; }
-  .btn-primary { background: var(--blue); color: var(--white); flex: 1; justify-content: center; }
-  .btn-primary:hover { background: var(--navy); }
-  .btn-back { background: var(--white); color: var(--gray-600); border: 1.5px solid var(--gray-200); padding: 0 20px; }
-  .btn-back:hover { border-color: var(--gray-400); color: var(--gray-800); }
-  .btn-submit { background: var(--teal); color: var(--white); flex: 1; justify-content: center; font-size: 15px; height: 50px; }
-  .btn-submit:hover { background: #0F6E56; }
-  .step-count { font-size: 12px; color: var(--gray-400); font-weight: 500; }
-  .success-card { background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); padding: 48px 32px; text-align: center; display: none; }
-  .success-card.show { display: block; }
-  .success-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
-  .success-card h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 10px; }
-  .success-card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; max-width: 400px; margin: 0 auto 24px; }
-  .success-card a { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 28px; background: var(--navy); color: var(--white); border-radius: var(--radius); font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s; }
-  .success-card a:hover { background: var(--blue); }
+:root{--navy:#0a1628;--gold:#c9a84c;--gold-light:#e8c96a;--teal:#0b7d70;--gray:#566074;--light:#f4f6fa;--line:#d5dae3;--serif:'Playfair Display',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 17px/1.55 'DM Sans',Arial,sans-serif;color:var(--navy);background:#fff}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,.logo{font-family:var(--serif)}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.2;font-weight:900}
+em{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:6px;font-weight:700;text-decoration:none;text-align:center;white-space:nowrap}
+.gold{background:var(--gold);color:var(--navy)}.gold:hover{background:var(--gold-light)}
+.outline{border:1.5px solid rgba(255,255,255,.45);color:#fff}.outline:hover{border-color:var(--gold);color:var(--gold-light)}
+
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:1px solid rgba(201,168,76,.25)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{font-size:1.35rem;font-weight:700;white-space:nowrap}.logo span{color:var(--gold)}
+header nav{display:flex;align-items:center;gap:1.75rem}
+header nav a{text-decoration:none;font-weight:500;white-space:nowrap}
+header nav a:not(.btn):hover{color:var(--gold)}
+header .btn{padding:.55rem 1.1rem;font-weight:700}
+
+.card{background:#fff;color:var(--navy);border-radius:14px;padding:28px}
+.card h2{font-size:1.5rem}
+.card .sub{color:var(--gray);font-size:.95rem;margin:.2rem 0 1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.field{margin-bottom:.85rem;min-width:0}
+.field label,legend{display:block;font-size:.92rem;font-weight:600;margin-bottom:.25rem}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:.55rem .75rem;border:1.5px solid #8d97a8;border-radius:7px;background:#fff;color:var(--navy);font:inherit;font-size:16px}
+textarea{min-height:76px;resize:vertical}
+fieldset{border:0;margin-bottom:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:block;padding:.45rem .8rem;border:1.5px solid var(--line);border-radius:7px;font-size:.92rem;font-weight:500}
+.chips label:hover span{border-color:var(--gold)}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.submit{width:100%;border:0;font:700 1.05rem 'DM Sans',Arial,sans-serif;min-height:52px;cursor:pointer}
+.submit:disabled{opacity:.65;cursor:wait}
+.fine{font-size:.86rem;color:var(--gray);text-align:center;margin-top:.75rem}
+.fine a{color:var(--teal);font-weight:600}
+.error{color:#a4161a;font-weight:600;font-size:.95rem;margin-top:.75rem}
+.done{text-align:center;padding:2.5rem 0}
+.done p{margin:.6rem 0 1.4rem;color:var(--gray)}
+[hidden]{display:none!important}
+
+
+body{background:var(--navy);min-height:100vh}
+.top{color:#fff;text-align:center;padding:40px 0 28px}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;font-weight:900}
+.top p{color:#cdd3de;margin-top:.5rem}
+.card{max-width:640px;margin:0 auto 32px}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-bottom:1.3rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:33.33%;transition:width .25s}
+.count{font-size:.92rem;font-weight:600;color:var(--gray)}
+.step h2{margin-bottom:1.1rem}.step h2:focus{outline:0}
+.step fieldset{margin-bottom:1.25rem}
+.opt{font-weight:400;color:var(--gray)}
+.note{color:var(--gray);font-size:.95rem;margin:-.6rem 0 1.1rem}
+.nav-row{display:flex;gap:12px;margin-top:1.4rem}
+.back{background:#fff;border:1.5px solid #8d97a8;color:var(--navy);font:600 1rem 'DM Sans',Arial,sans-serif;cursor:pointer}
+.legal{color:#b9c0cd;text-align:center;font-size:.86rem;padding-bottom:32px}
+@media(max-width:350px){header nav a{font-size:.88rem}}
+@media(max-width:520px){.wrap{padding:0 14px}.logo{font-size:1.05rem}.card{padding:22px 18px}.top{padding:28px 0 22px}.back{padding:.8rem 1rem}}
 </style>
 </head>
 <body>
-
-<nav>
-  <a href="https://yw7063.github.io/EverTrust-Protection/" class="nav-brand">EverTrust <span>Protection</span></a>
-  <a href="https://yw7063.github.io/EverTrust-Protection/" class="nav-back">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Back to site
-  </a>
-</nav>
-
-<div class="hero">
-  <div class="hero-eyebrow">No cost · No obligation</div>
-  <h1>Let's find your <em>perfect plan</em></h1>
-  <p>Answer a few quick questions so we can prepare your most accurate quotes and walk into your call ready to help — not asking basic questions.</p>
-</div>
-
-<div class="progress-wrap">
-  <div class="progress-bar">
-    <div class="prog-step active" id="ps0"><div class="prog-dot">1</div><div class="prog-label">About You</div></div>
-    <div class="prog-step" id="ps1"><div class="prog-dot">2</div><div class="prog-label">Your Health</div></div>
-    <div class="prog-step" id="ps2"><div class="prog-dot">3</div><div class="prog-label">Finances</div></div>
-    <div class="prog-step" id="ps3"><div class="prog-dot">4</div><div class="prog-label">Your Goals</div></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" style="text-decoration:none">EverTrust <span>Protection</span></a>
+    <nav aria-label="Main"><a href="tel:+18436333464">(843) 633-3464</a></nav>
   </div>
-</div>
-
-<div class="form-wrap">
-
-  <!-- STEP 1 -->
-  <div class="section-card active" id="step0">
-    <div class="section-header">
-      <div class="section-icon icon-blue">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.5" stroke="#185FA5" stroke-width="1.5"/><path d="M3 17c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </div>
-      <div class="section-header-text"><h2>Tell us about yourself</h2><p>Basic details so we can prepare your quotes</p></div>
-    </div>
-    <div class="section-body">
-      <div class="field-grid">
-        <div class="field"><label>First name <span class="req">*</span></label><input type="text" id="fname" placeholder="James" required></div>
-        <div class="field"><label>Last name <span class="req">*</span></label><input type="text" id="lname" placeholder="Carter" required></div>
-        <div class="field"><label>Date of birth <span class="req">*</span></label><input type="date" id="dob" required></div>
-        <div class="field"><label>Gender <span class="req">*</span></label><select id="gender"><option value="">Select...</option><option>Male</option><option>Female</option></select></div>
-        <div class="field"><label>Phone number <span class="req">*</span></label><input type="tel" id="phone" placeholder="(843) 555-0100"></div>
-        <div class="field"><label>Email address <span class="req">*</span></label><input type="email" id="email" placeholder="james@email.com"></div>
-        <div class="field"><label>State of residence <span class="req">*</span></label>
-          <select id="state"><option value="">Select state...</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select>
-        </div>
-        <div class="field"><label>ZIP code</label><input type="text" id="zip" placeholder="29512" maxlength="5"></div>
-      </div>
-      <div class="divider"></div>
-      <div class="subsection-label">Household</div>
-      <div class="field-grid">
-        <div class="field"><label>Marital status</label><select id="marital"><option value="">Select...</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
-        <div class="field"><label>Number of dependents</label><select id="dependents"><option value="">Select...</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Are you applying for yourself only, or for your spouse/family as well?</label>
-        <div class="pill-group" style="margin-top:6px">
-          <input type="radio" name="applyfor" id="af1" value="myself"><label for="af1">Myself only</label>
-          <input type="radio" name="applyfor" id="af2" value="spouse"><label for="af2">Myself + spouse</label>
-          <input type="radio" name="applyfor" id="af3" value="family"><label for="af3">Whole family</label>
-        </div>
-      </div>
-      <div class="btn-row">
-        <span class="step-count">Step 1 of 4</span>
-        <button class="btn btn-primary" onclick="goTo(1)">Continue <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
+</header>
+<main class="wrap">
+  <div class="top">
+    <h1>Let's Find Your <em>Perfect Plan</em></h1>
+    <p>Three short steps. No cost and no obligation.</p>
   </div>
+  <div class="card">
+    <form id="intake" novalidate>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 
-  <!-- STEP 2 -->
-  <div class="section-card" id="step1">
-    <div class="section-header">
-      <div class="section-icon icon-teal">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="2" width="16" height="16" rx="4" stroke="#1D9E75" stroke-width="1.5"/></svg>
-      </div>
-      <div class="section-header-text"><h2>A few health questions</h2><p>Used to find your best available rates across all carriers</p></div>
-    </div>
-    <div class="section-body">
-      <div class="info-box">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#185FA5" stroke-width="1.2"/><path d="M8 7v5" stroke="#185FA5" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="5" r="0.8" fill="#185FA5"/></svg>
-        Your health information is used only to shop rates across our 20+ carriers. It is never shared or sold.
-      </div>
-      <div class="field-grid">
-        <div class="field"><label>Height</label><select id="height"><option value="">Select...</option><option>4'10"</option><option>4'11"</option><option>5'0"</option><option>5'1"</option><option>5'2"</option><option>5'3"</option><option>5'4"</option><option>5'5"</option><option>5'6"</option><option>5'7"</option><option>5'8"</option><option>5'9"</option><option>5'10"</option><option>5'11"</option><option>6'0"</option><option>6'1"</option><option>6'2"</option><option>6'3"</option><option>6'4"</option><option>6'5"+</option></select></div>
-        <div class="field"><label>Weight (lbs)</label><input type="number" id="weight" placeholder="180" min="80" max="500"></div>
-      </div>
-      <div class="divider"></div>
-      <div class="subsection-label">Tobacco &amp; Nicotine</div>
-      <div class="field">
-        <label>Do you currently use tobacco or nicotine products? <span class="req">*</span></label>
-        <div class="pill-group teal" style="margin-top:6px">
-          <input type="radio" name="tobacco" id="tob0" value="never"><label for="tob0">Never</label>
-          <input type="radio" name="tobacco" id="tob1" value="former"><label for="tob1">Former (quit 1+ yr ago)</label>
-          <input type="radio" name="tobacco" id="tob2" value="current"><label for="tob2">Current smoker</label>
-          <input type="radio" name="tobacco" id="tob3" value="vape"><label for="tob3">Vape/e-cigarette</label>
-          <input type="radio" name="tobacco" id="tob4" value="occasional"><label for="tob4">Occasional (cigar/pipe)</label>
+      <section class="step">
+        <p class="count">Step 1 of 3</p>
+        <h2 tabindex="-1">About You</h2>
+        <div class="row">
+          <div class="field"><label for="fn">First name</label><input id="fn" name="firstName" autocomplete="given-name" required></div>
+          <div class="field"><label for="ln">Last name</label><input id="ln" name="lastName" autocomplete="family-name" required></div>
+          <div class="field"><label for="ph">Phone</label><input id="ph" type="tel" name="phone" autocomplete="tel" required></div>
+          <div class="field"><label for="em">Email</label><input id="em" type="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="st">State</label><select id="st" name="state" required><option value="">Choose…</option><option>South Carolina</option><option>Virginia</option></select></div>
+          <div class="field"><label for="zp">ZIP code</label><input id="zp" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" title="5-digit ZIP code"></div>
+          <div class="field"><label for="db">Date of birth</label><input id="db" type="date" name="dob" autocomplete="bday" required></div>
+          <div class="field"><label for="gn">Gender</label><select id="gn" name="gender" required><option value="">Choose…</option><option>Male</option><option>Female</option></select></div>
         </div>
-      </div>
-      <div class="divider"></div>
-      <div class="subsection-label">Medical History</div>
-      <div class="field">
-        <label>In the past 10 years, have you been diagnosed with or treated for any of the following?</label>
-        <div class="pill-group" style="margin-top:8px">
-          <input type="checkbox" id="c_none" name="conditions"><label for="c_none">None of the above</label>
-          <input type="checkbox" id="c_heart" name="conditions"><label for="c_heart">Heart disease</label>
-          <input type="checkbox" id="c_cancer" name="conditions"><label for="c_cancer">Cancer</label>
-          <input type="checkbox" id="c_diabetes" name="conditions"><label for="c_diabetes">Diabetes</label>
-          <input type="checkbox" id="c_stroke" name="conditions"><label for="c_stroke">Stroke</label>
-          <input type="checkbox" id="c_bp" name="conditions"><label for="c_bp">High blood pressure</label>
-          <input type="checkbox" id="c_chol" name="conditions"><label for="c_chol">High cholesterol</label>
-          <input type="checkbox" id="c_kidney" name="conditions"><label for="c_kidney">Kidney disease</label>
-          <input type="checkbox" id="c_lung" name="conditions"><label for="c_lung">Lung/respiratory</label>
-          <input type="checkbox" id="c_mental" name="conditions"><label for="c_mental">Anxiety/depression</label>
-          <input type="checkbox" id="c_other" name="conditions"><label for="c_other">Other</label>
+      </section>
+
+      <section class="step" hidden>
+        <p class="count">Step 2 of 3</p>
+        <h2 tabindex="-1">What You Need</h2>
+        <fieldset><legend>What kind of coverage? Pick any.</legend><div class="chips"><label><input type="checkbox" name="coverage" value="Life Insurance"><span>Life</span></label><label><input type="checkbox" name="coverage" value="Final Expense"><span>Final Expense</span></label><label><input type="checkbox" name="coverage" value="Mortgage Protection"><span>Mortgage</span></label><label><input type="checkbox" name="coverage" value="Income Replacement"><span>Income</span></label><label><input type="checkbox" name="coverage" value="IUL"><span>IUL</span></label><label><input type="checkbox" name="coverage" value="Annuity"><span>Annuity</span></label><label><input type="checkbox" name="coverage" value="Dental Insurance"><span>Dental</span></label><label><input type="checkbox" name="coverage" value="Health Insurance"><span>Health</span></label><label><input type="checkbox" name="coverage" value="Not sure"><span>Not sure, help me choose</span></label></div></fieldset>
+        <fieldset><legend>Who is it for?</legend><div class="chips"><label><input type="radio" name="applyfor" value="myself"><span>Just me</span></label><label><input type="radio" name="applyfor" value="spouse"><span>Me and my spouse</span></label><label><input type="radio" name="applyfor" value="family"><span>My whole family</span></label></div></fieldset>
+        <fieldset><legend>What monthly cost feels okay?</legend><div class="chips"><label><input type="radio" name="budget" value="under50"><span>Under $50</span></label><label><input type="radio" name="budget" value="50-100"><span>$50–$100</span></label><label><input type="radio" name="budget" value="100-200"><span>$100–$200</span></label><label><input type="radio" name="budget" value="200-400"><span>$200–$400</span></label><label><input type="radio" name="budget" value="400+"><span>$400+</span></label><label><input type="radio" name="budget" value="flexible"><span>Flexible</span></label></div></fieldset>
+        <fieldset><legend>How soon do you want it?</legend><div class="chips"><label><input type="radio" name="timeline" value="asap"><span>As soon as possible</span></label><label><input type="radio" name="timeline" value="30days"><span>Within 30 days</span></label><label><input type="radio" name="timeline" value="90days"><span>1–3 months</span></label><label><input type="radio" name="timeline" value="researching"><span>Just looking</span></label></div></fieldset>
+      </section>
+
+      <section class="step" hidden>
+        <p class="count">Step 3 of 3</p>
+        <h2 tabindex="-1">Health and Income</h2>
+        <p class="note">This helps us find your best rate. Skip anything you'd rather talk about by phone, except tobacco use.</p>
+        <fieldset><legend>Do you use tobacco or nicotine?</legend><div class="chips"><label><input type="radio" name="tobacco" value="never" required><span>Never</span></label><label><input type="radio" name="tobacco" value="former" required><span>Quit over a year ago</span></label><label><input type="radio" name="tobacco" value="current" required><span>Smoke now</span></label><label><input type="radio" name="tobacco" value="vape" required><span>Vape</span></label><label><input type="radio" name="tobacco" value="occasional" required><span>Cigar or pipe at times</span></label></div></fieldset>
+        <div class="row">
+          <div class="field"><label for="ht">Height</label><select id="ht" name="height"><option value="">Choose…</option><option>4'8"</option><option>4'9"</option><option>4'10"</option><option>4'11"</option><option>5'0"</option><option>5'1"</option><option>5'2"</option><option>5'3"</option><option>5'4"</option><option>5'5"</option><option>5'6"</option><option>5'7"</option><option>5'8"</option><option>5'9"</option><option>5'10"</option><option>5'11"</option><option>6'0"</option><option>6'1"</option><option>6'2"</option><option>6'3"</option><option>6'4"</option><option>6'5"</option><option>6'6"</option><option>6'7"</option><option>6'8"+</option></select></div>
+          <div class="field"><label for="wt">Weight (lbs)</label><input id="wt" type="number" name="weight" min="60" max="700" inputmode="numeric"></div>
         </div>
+        <fieldset><legend>Treated for any of these in the past 10 years?</legend><div class="chips"><label><input type="checkbox" name="conditions" value="None"><span>None of these</span></label><label><input type="checkbox" name="conditions" value="Heart disease"><span>Heart disease</span></label><label><input type="checkbox" name="conditions" value="Cancer"><span>Cancer</span></label><label><input type="checkbox" name="conditions" value="Diabetes"><span>Diabetes</span></label><label><input type="checkbox" name="conditions" value="Stroke"><span>Stroke</span></label><label><input type="checkbox" name="conditions" value="High blood pressure"><span>High blood pressure</span></label><label><input type="checkbox" name="conditions" value="High cholesterol"><span>High cholesterol</span></label><label><input type="checkbox" name="conditions" value="Kidney disease"><span>Kidney disease</span></label><label><input type="checkbox" name="conditions" value="Lung or breathing problems"><span>Lung or breathing problems</span></label><label><input type="checkbox" name="conditions" value="Anxiety or depression"><span>Anxiety or depression</span></label><label><input type="checkbox" name="conditions" value="Other"><span>Other</span></label></div></fieldset>
+        <div class="field"><label for="md">Medicines you take <span class="opt">(optional)</span></label><input id="md" name="medications"></div>
+        <fieldset style="margin-top:1.25rem"><legend>Household income per year</legend><div class="chips"><label><input type="radio" name="income" value="under30k"><span>Under $30k</span></label><label><input type="radio" name="income" value="30-50k"><span>$30k–$50k</span></label><label><input type="radio" name="income" value="50-75k"><span>$50k–$75k</span></label><label><input type="radio" name="income" value="75-100k"><span>$75k–$100k</span></label><label><input type="radio" name="income" value="100-150k"><span>$100k–$150k</span></label><label><input type="radio" name="income" value="150k+"><span>$150k+</span></label></div></fieldset>
+        <div class="field"><label for="ms">Anything else? <span class="opt">(optional)</span></label><textarea id="ms" name="notes" placeholder="Coverage you have now, questions, best time to call…"></textarea></div>
+      </section>
+
+      <div class="nav-row">
+        <button class="btn back" type="button" id="back" hidden>Back</button>
+        <button class="btn gold submit" type="submit" id="next">Continue</button>
       </div>
-      <div class="field" style="margin-top:14px">
-        <label>Are you currently taking any prescription medications?</label>
-        <div class="yn-group yn-yes yn-no" style="margin-top:6px;max-width:240px">
-          <input type="radio" name="meds" id="meds_yes" value="yes" onchange="toggleCond('meds_detail', true)"><label for="meds_yes">Yes</label>
-          <input type="radio" name="meds" id="meds_no" value="no" onchange="toggleCond('meds_detail', false)"><label for="meds_no">No</label>
-        </div>
-        <div class="conditional" id="meds_detail"><textarea placeholder="Please list your current medications..."></textarea></div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Overall health rating (self-reported)</label>
-        <div class="pill-group teal" style="margin-top:6px">
-          <input type="radio" name="health" id="h1" value="excellent"><label for="h1">Excellent</label>
-          <input type="radio" name="health" id="h2" value="good"><label for="h2">Good</label>
-          <input type="radio" name="health" id="h3" value="average"><label for="h3">Average</label>
-          <input type="radio" name="health" id="h4" value="fair"><label for="h4">Fair</label>
-          <input type="radio" name="health" id="h5" value="poor"><label for="h5">Poor</label>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-back" onclick="goTo(0)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
-        <span class="step-count">Step 2 of 4</span>
-        <button class="btn btn-primary" onclick="goTo(2)">Continue <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
+      <p class="error" id="formError" role="alert" hidden>That didn't go through. Please try again, or call <a href="tel:+18436333464">(843) 633-3464</a>.</p>
+      <p class="fine">We use your answers to prepare your quotes. We never sell your information.</p>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <h2>We got your request!</h2>
+      <p>An advisor will reach out within 24 hours.</p>
+      <a class="btn gold" href="https://calendly.com/myinsuranceplan2013/30min" target="_blank" rel="noopener">Pick a Call Time Now</a>
     </div>
   </div>
-
-  <!-- STEP 3 -->
-  <div class="section-card" id="step2">
-    <div class="section-header">
-      <div class="section-icon icon-gold">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#B8860B" stroke-width="1.5"/><path d="M10 6v8M7.5 8.5C7.5 7.5 8.5 7 10 7s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5S8.5 13 10 13s2.5-.5 2.5-1.5" stroke="#B8860B" stroke-width="1.3" stroke-linecap="round"/></svg>
-      </div>
-      <div class="section-header-text"><h2>Your financial picture</h2><p>Helps us match coverage amounts to your actual situation</p></div>
-    </div>
-    <div class="section-body">
-      <div class="field">
-        <label>Annual household income <span class="req">*</span></label>
-        <div class="pill-group gold" style="margin-top:6px">
-          <input type="radio" name="income" id="inc1" value="under30k"><label for="inc1">Under $30k</label>
-          <input type="radio" name="income" id="inc2" value="30-50k"><label for="inc2">$30k–$50k</label>
-          <input type="radio" name="income" id="inc3" value="50-75k"><label for="inc3">$50k–$75k</label>
-          <input type="radio" name="income" id="inc4" value="75-100k"><label for="inc4">$75k–$100k</label>
-          <input type="radio" name="income" id="inc5" value="100-150k"><label for="inc5">$100k–$150k</label>
-          <input type="radio" name="income" id="inc6" value="150k+"><label for="inc6">$150k+</label>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="field">
-        <label>Employment status</label>
-        <div class="pill-group" style="margin-top:6px">
-          <input type="radio" name="employ" id="em1" value="employed"><label for="em1">Employed (W-2)</label>
-          <input type="radio" name="employ" id="em2" value="selfemployed"><label for="em2">Self-employed</label>
-          <input type="radio" name="employ" id="em3" value="business"><label for="em3">Business owner</label>
-          <input type="radio" name="employ" id="em4" value="retired"><label for="em4">Retired</label>
-          <input type="radio" name="employ" id="em5" value="other"><label for="em5">Other</label>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="subsection-label">Existing coverage</div>
-      <div class="field">
-        <label>Do you currently have any life insurance?</label>
-        <div class="yn-group yn-yes yn-no" style="margin-top:6px;max-width:240px">
-          <input type="radio" name="haslife" id="hl_yes" value="yes" onchange="toggleCond('life_detail', true)"><label for="hl_yes">Yes</label>
-          <input type="radio" name="haslife" id="hl_no" value="no" onchange="toggleCond('life_detail', false)"><label for="hl_no">No</label>
-        </div>
-        <div class="conditional" id="life_detail">
-          <div class="field-grid" style="margin-top:0">
-            <div class="field"><label>Type of policy</label><select><option value="">Select...</option><option>Term life</option><option>Whole life</option><option>IUL</option><option>Group / employer</option><option>Not sure</option></select></div>
-            <div class="field"><label>Coverage amount</label><input type="text" placeholder="e.g. $250,000"></div>
-          </div>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-back" onclick="goTo(1)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
-        <span class="step-count">Step 3 of 4</span>
-        <button class="btn btn-primary" onclick="goTo(3)">Continue <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- STEP 4 -->
-  <div class="section-card" id="step3">
-    <div class="section-header">
-      <div class="section-icon icon-navy">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L3 6v5c0 4 3.5 7 7 8 3.5-1 7-4 7-8V6l-7-4z" stroke="#185FA5" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="section-header-text"><h2>What are you trying to accomplish?</h2><p>Tell us your goal — we'll match the right products</p></div>
-    </div>
-    <div class="section-body">
-      <div class="field">
-        <label>What is your primary goal? <span class="req">*</span></label>
-        <div class="pill-group" style="margin-top:6px">
-          <input type="radio" name="goal" id="g1" value="protect_family"><label for="g1">Protect my family if I pass</label>
-          <input type="radio" name="goal" id="g2" value="retirement"><label for="g2">Build tax-free retirement income</label>
-          <input type="radio" name="goal" id="g3" value="mortgage"><label for="g3">Pay off mortgage if I pass</label>
-          <input type="radio" name="goal" id="g4" value="income_replace"><label for="g4">Replace my income if I'm disabled</label>
-          <input type="radio" name="goal" id="g5" value="final_expense"><label for="g5">Cover final expenses</label>
-          <input type="radio" name="goal" id="g6" value="not_sure"><label for="g6">Not sure — need guidance</label>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="field">
-        <label>Which products are you most interested in?</label>
-        <div class="pill-group" style="margin-top:6px">
-          <input type="checkbox" id="pi_iul"><label for="pi_iul">IUL (Indexed Universal Life)</label>
-          <input type="checkbox" id="pi_annuity"><label for="pi_annuity">Annuity</label>
-          <input type="checkbox" id="pi_whole"><label for="pi_whole">Whole Life</label>
-          <input type="checkbox" id="pi_term"><label for="pi_term">Term Life</label>
-          <input type="checkbox" id="pi_mort"><label for="pi_mort">Mortgage Protection</label>
-          <input type="checkbox" id="pi_fe"><label for="pi_fe">Final Expense</label>
-          <input type="checkbox" id="pi_notsure"><label for="pi_notsure">Not sure — show me options</label>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="field">
-        <label>What monthly premium are you comfortable with?</label>
-        <div class="pill-group gold" style="margin-top:6px">
-          <input type="radio" name="budget" id="b1" value="under50"><label for="b1">Under $50</label>
-          <input type="radio" name="budget" id="b2" value="50-100"><label for="b2">$50–$100</label>
-          <input type="radio" name="budget" id="b3" value="100-200"><label for="b3">$100–$200</label>
-          <input type="radio" name="budget" id="b4" value="200-400"><label for="b4">$200–$400</label>
-          <input type="radio" name="budget" id="b5" value="400+"><label for="b5">$400+</label>
-          <input type="radio" name="budget" id="b6" value="flexible"><label for="b6">Flexible</label>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="field">
-        <label>How soon are you looking to get coverage?</label>
-        <div class="pill-group" style="margin-top:6px">
-          <input type="radio" name="timeline" id="t1" value="asap"><label for="t1">As soon as possible</label>
-          <input type="radio" name="timeline" id="t2" value="30days"><label for="t2">Within 30 days</label>
-          <input type="radio" name="timeline" id="t3" value="90days"><label for="t3">1–3 months</label>
-          <input type="radio" name="timeline" id="t4" value="researching"><label for="t4">Just researching</label>
-        </div>
-      </div>
-      <div class="divider"></div>
-      <div class="field">
-        <label>How did you hear about us?</label>
-        <div class="pill-group" style="margin-top:6px">
-          <input type="radio" name="source" id="src1" value="facebook"><label for="src1">Facebook</label>
-          <input type="radio" name="source" id="src2" value="youtube"><label for="src2">YouTube</label>
-          <input type="radio" name="source" id="src3" value="referral"><label for="src3">Friend / referral</label>
-          <input type="radio" name="source" id="src4" value="google"><label for="src4">Google search</label>
-          <input type="radio" name="source" id="src5" value="other"><label for="src5">Other</label>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Anything else you'd like us to know?</label>
-        <textarea id="notes" placeholder="Questions, concerns, specific situations..."></textarea>
-      </div>
-      <div class="privacy-box">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="margin-top:1px;flex-shrink:0"><path d="M7 1L1.5 3.5v4c0 3 2.5 5 5.5 6 3-1 5.5-3 5.5-6v-4L7 1z" stroke="#9E9A90" stroke-width="1.2"/></svg>
-        Your information is private and confidential. It is used solely to prepare accurate insurance quotes and will never be shared or sold.
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-back" onclick="goTo(2)"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Back</button>
-        <button class="btn btn-submit" onclick="submitForm()">Get My Free Quote <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SUCCESS -->
-  <div class="success-card" id="success">
-    <div class="success-icon">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 14l7 7 11-12" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-    <h2>Your quote request is in!</h2>
-    <p>We received your information and will have everything ready before your call. An EverTrust advisor will reach out within 24 hours.</p>
-    <a href="https://calendly.com/myinsuranceplan2013/30min" target="_blank">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 1v3M11 1v3M2 7h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Book My Free 30-Min Call
-    </a>
-  </div>
-
-</div>
-
+  <p class="legal">© 2026 EverTrust Protection. Licensed in Virginia and South Carolina.</p>
+</main>
 <script>
-var GHL_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/1kNl0a3LeezFrr6iATDH/webhook-trigger/39604491-1fd6-4f25-9545-cdfe62e92f30';
-var current = 0;
+  var GHL_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/1kNl0a3LeezFrr6iATDH/webhook-trigger/39604491-1fd6-4f25-9545-cdfe62e92f30';
+  var FORMSPREE = 'https://formspree.io/f/mzdjvzlo';
+  var form = document.getElementById('intake');
+  var steps = [...form.querySelectorAll('.step')];
+  var back = document.getElementById('back');
+  var next = document.getElementById('next');
+  var error = document.getElementById('formError');
+  var done = document.getElementById('done');
+  var current = 0;
 
-function goTo(step) {
-  document.getElementById('step' + current).classList.remove('active');
-  document.getElementById('ps' + current).classList.remove('active');
-  document.getElementById('ps' + current).classList.add('done');
-  if (step < current) {
-    document.getElementById('ps' + current).classList.remove('done');
-    document.getElementById('ps' + step).classList.remove('done');
+  function show(n) {
+    current = n;
+    steps.forEach(function (s, i) { s.hidden = i !== n; });
+    back.hidden = n === 0;
+    next.textContent = n === steps.length - 1 ? 'Get My Free Quote' : 'Continue';
+    document.getElementById('bar').style.width = (n + 1) / steps.length * 100 + '%';
+    error.hidden = true;
+    window.scrollTo(0, 0);
+    steps[n].querySelector('h2').focus({ preventScroll: true });
   }
-  current = step;
-  document.getElementById('step' + current).classList.add('active');
-  document.getElementById('ps' + current).classList.add('active');
-  document.getElementById('ps' + current).classList.remove('done');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+  back.addEventListener('click', function () { show(current - 1); });
 
-function toggleCond(id, show) {
-  document.getElementById(id).classList.toggle('show', show);
-}
-
-async function submitForm() {
-  var btn = document.querySelector('.btn-submit');
-  btn.disabled = true;
-  btn.textContent = 'Sending...';
-
-  function val(id) { var el = document.getElementById(id); return el ? el.value : ''; }
-  function radioVal(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : 'Not answered'; }
-
-  var conditions = [...document.querySelectorAll('input[name="conditions"]:checked')].map(function(e){ return e.value; }).join(', ') || 'None';
-  var coverageInterest = [...document.querySelectorAll('input[id^="pi_"]:checked')].map(function(e){ return e.value; }).join(', ') || 'Not specified';
-
-  async function sendToGHL(payload) {
-    try {
-      var res = await fetch(GHL_WEBHOOK, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        keepalive: true
-      });
-      console.log('GHL status:', res.status);
-      return true;
-    } catch (err) {
-      console.error('GHL webhook failed:', err);
-      return false;
-    }
-  }
-
-  // Send to GHL
-  var ghlPayload = {
-    firstName: val('fname'),
-    lastName: val('lname'),
-    phone: val('phone'),
-    email: val('email'),
-    state: val('state'),
-    zip: val('zip'),
-    dob: val('dob'),
-    gender: val('gender'),
-    income: radioVal('income'),
-    goal: radioVal('goal'),
-    budget: radioVal('budget'),
-    timeline: radioVal('timeline'),
-    conditions: conditions,
-    coverage: coverageInterest,
-    tobacco: radioVal('tobacco'),
-    health: radioVal('health'),
-    notes: val('notes'),
-    source: 'EverTrust Intake Form'
-  };
-  await sendToGHL(ghlPayload);
-
-  // Send to Formspree
-  var body = new URLSearchParams({
-    _subject: 'New Quote Request — ' + val('fname') + ' ' + val('lname'),
-    'Full Name': val('fname') + ' ' + val('lname'),
-    'Date of Birth': val('dob'),
-    'Gender': val('gender'),
-    'Phone': val('phone'),
-    'Email': val('email'),
-    'State': val('state'),
-    'ZIP': val('zip'),
-    'Tobacco Use': radioVal('tobacco'),
-    'Medical Conditions': conditions,
-    'Self-Rated Health': radioVal('health'),
-    'Annual Income': radioVal('income'),
-    'Primary Goal': radioVal('goal'),
-    'Products Interested In': coverageInterest,
-    'Monthly Budget': radioVal('budget'),
-    'Timeline': radioVal('timeline'),
-    'Additional Notes': val('notes')
+  // "None of these" clears the other conditions, and the reverse
+  form.addEventListener('change', function (e) {
+    if (e.target.name !== 'conditions' || !e.target.checked) return;
+    form.querySelectorAll('input[name="conditions"]').forEach(function (c) {
+      if (c !== e.target && (e.target.value === 'None' || c.value === 'None')) c.checked = false;
+    });
   });
 
-  try {
-    var res = await fetch('https://formspree.io/f/mzdjvzlo', {
-      method: 'POST',
-      body: body,
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }
+  function send(url, options) {
+    return fetch(url, options).then(function (r) { return r.ok; }).catch(function (e) {
+      console.error('Send failed:', url, e);
+      return false;
     });
-    if (res.ok) {
-      for (var i = 0; i < 4; i++) {
-        document.getElementById('step' + i).classList.remove('active');
-        document.getElementById('ps' + i).classList.add('done');
-        document.getElementById('ps' + i).classList.remove('active');
-      }
-      document.getElementById('success').classList.add('show');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      btn.disabled = false;
-      btn.textContent = 'Get My Free Quote';
-      alert('Something went wrong. Please call us at (843) 633-3464.');
-    }
-  } catch(err) {
-    btn.disabled = false;
-    btn.textContent = 'Get My Free Quote';
-    alert('Network error. Please call us at (843) 633-3464.');
   }
-}
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var bad = [...steps[current].querySelectorAll('input,select,textarea')].find(function (f) { return !f.checkValidity(); });
+    if (bad) { bad.reportValidity(); return; }
+    if (current < steps.length - 1) { show(current + 1); return; }
+
+    error.hidden = true;
+    next.disabled = back.disabled = true;
+    next.textContent = 'Sending…';
+
+    var d = new FormData(form);
+    function one(k) { return d.get(k) || 'Not answered'; }
+    function many(k) { return d.getAll(k).join(', ') || 'Not answered'; }
+    var lead = {
+      firstName: d.get('firstName'), lastName: d.get('lastName'), phone: d.get('phone'), email: d.get('email'),
+      state: d.get('state'), zip: d.get('zip'), dob: d.get('dob'), gender: d.get('gender'),
+      coverage: many('coverage'), goal: many('coverage'), applyfor: one('applyfor'),
+      budget: one('budget'), timeline: one('timeline'), tobacco: one('tobacco'),
+      height: one('height'), weight: one('weight'), conditions: many('conditions'),
+      medications: one('medications'), income: one('income'), notes: d.get('notes'),
+      source: 'EverTrust Intake Form'
+    };
+    var name = lead.firstName + ' ' + lead.lastName;
+    var mail = new URLSearchParams({
+      _subject: 'New Quote Request — ' + name,
+      'Full Name': name, 'Phone': lead.phone, 'Email': lead.email, 'State': lead.state, 'ZIP': lead.zip,
+      'Date of Birth': lead.dob, 'Gender': lead.gender, 'Products Interested In': lead.coverage,
+      'Applying For': lead.applyfor, 'Monthly Budget': lead.budget, 'Timeline': lead.timeline,
+      'Tobacco Use': lead.tobacco, 'Height': lead.height, 'Weight': lead.weight,
+      'Medical Conditions': lead.conditions, 'Medications': lead.medications,
+      'Annual Income': lead.income, 'Additional Notes': lead.notes
+    });
+
+    // Sent to both at once; the lead is safe if either one receives it
+    var results = await Promise.all([
+      send(GHL_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true }),
+      send(FORMSPREE, { method: 'POST', headers: { 'Accept': 'application/json' }, body: mail })
+    ]);
+    next.disabled = back.disabled = false;
+    if (results[0] || results[1]) {
+      form.hidden = true;
+      done.hidden = false;
+      window.scrollTo(0, 0);
+      done.focus({ preventScroll: true });
+    } else {
+      next.textContent = 'Get My Free Quote';
+      error.hidden = false;
+    }
+  });
 </script>
 </body>
 </html>
